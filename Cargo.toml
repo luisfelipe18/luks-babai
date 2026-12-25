@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[workspace]
+resolver = "2"
+members = [
+    "crates/lb-perm",
+    "crates/lb-comb",
+    "crates/lb-core",
+    "crates/lb-canon",
+    "crates/lb-graph",
+    "crates/lb-py",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/luisfelipe18/luks-babai"
+readme = "README.md"
+keywords = ["graph-isomorphism", "permutation-groups", "luks", "babai", "weisfeiler-leman"]
+categories = ["algorithms", "mathematics", "science"]
+
+[workspace.dependencies]
+# Internal workspace crates (strictly acyclic DAG: lb-perm -> lb-comb -> lb-core -> lb-canon -> lb-graph -> lb-py)
+lb-perm = { path = "crates/lb-perm", version = "0.0.1" }
+lb-comb = { path = "crates/lb-comb", version = "0.0.1" }
+lb-core = { path = "crates/lb-core", version = "0.0.1" }
+lb-canon = { path = "crates/lb-canon", version = "0.0.1" }
+lb-graph = { path = "crates/lb-graph", version = "0.0.1" }
+
+# Algorithmic & systems dependencies
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+
+# Python binding dependencies
+pyo3 = { version = "0.23", features = ["abi3-py39"] }
+
+# Testing & benchmarking dependencies
+criterion = "0.5"
+proptest = "1.5"
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+todo = "warn"

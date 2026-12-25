@@ -1240,7 +1240,7 @@ lb-perm
 
 ## 3. Master Checklist
 
-- [ ] `WO-00` — Workspace Scaffolding, Build Pipeline, and Lint/CI Gates (`v0.0.1`)
+- [x] `WO-00` — Workspace Scaffolding, Build Pipeline, and Lint/CI Gates (`v0.0.1`)
 - [ ] `WO-01` — Permutation Kernel & Deterministic Schreier–Sims
 - [ ] `WO-02` — Homomorphism Chains, Cosets, Block Towers, and Canonical Generators (`v0.1.0`)
 - [ ] `WO-03` — Graph Layer (`lb-graph`) & Complete Luks String Isomorphism (`v0.2.0`)

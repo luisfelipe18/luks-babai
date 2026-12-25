@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "lb-graph"
+description = "Graph types, I/O (graph6, DIMACS), and reductions to String Isomorphism and Canonization for luks-babai."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = []
+randomized = ["lb-core/randomized", "lb-canon/randomized"]
+
+[dependencies]
+lb-canon.workspace = true
+lb-core.workspace = true
+lb-perm.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

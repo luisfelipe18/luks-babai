@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "luks-babai"
+version = "0.0.1"
+description = "Faithful reference implementation of the Luks-Babai-Helfgott quasipolynomial-time Graph Isomorphism and Canonization algorithms (Rust + Python)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "The luks-babai contributors" }]
+keywords = [
+    "graph-isomorphism",
+    "canonical-labeling",
+    "permutation-groups",
+    "luks",
+    "babai",
+    "helfgott",
+    "weisfeiler-leman",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: Apache Software License",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+networkx = ["networkx>=3.0"]
+numpy = ["numpy>=1.24", "scipy>=1.10"]
+dev = [
+    "hypothesis>=6.100",
+    "maturin>=1.7,<2.0",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/luisfelipe18/luks-babai"
+Repository = "https://github.com/luisfelipe18/luks-babai"
+Issues = "https://github.com/luisfelipe18/luks-babai/issues"
+
+[tool.maturin]
+manifest-path = "crates/lb-py/Cargo.toml"
+python-source = "python"
+module-name = "luks_babai._native"
+features = ["extension-module"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["python", "tests/python"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = ["python"]
+packages = ["luks_babai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra -q"

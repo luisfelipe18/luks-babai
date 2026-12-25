@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Determinism & canonicity gate (PLAN.md §4.2, WORKORDER.md §0 Rule 3):
+# HashMap and HashSet have randomized iteration order and are banned in
+# canonical algorithmic crates (`lb-comb`, `lb-core`, `lb-canon`).
+disallowed-types = [
+    { path = "std::collections::HashMap", reason = "Non-deterministic iteration order violates canonical construction invariants; use BTreeMap or a sorted Vec (PLAN.md §4.2)." },
+    { path = "std::collections::HashSet", reason = "Non-deterministic iteration order violates canonical construction invariants; use BTreeSet or a sorted Vec (PLAN.md §4.2)." },
+]

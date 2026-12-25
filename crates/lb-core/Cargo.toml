@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "lb-core"
+description = "Quasipolynomial-time String Isomorphism core (Luks + Babai-Helfgott) for luks-babai."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = []
+randomized = ["lb-perm/randomized"]
+
+[dependencies]
+lb-comb.workspace = true
+lb-perm.workspace = true
+num-bigint.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

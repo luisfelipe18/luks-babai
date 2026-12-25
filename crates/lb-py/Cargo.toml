@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+[package]
+name = "lb-py"
+description = "PyO3 Python bindings for luks-babai."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+randomized = ["lb-graph/randomized"]
+
+[dependencies]
+lb-canon.workspace = true
+lb-comb.workspace = true
+lb-core.workspace = true
+lb-graph.workspace = true
+lb-perm.workspace = true
+pyo3.workspace = true
+
+[lints]
+workspace = true
