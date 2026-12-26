@@ -7,30 +7,22 @@
 
 #![forbid(unsafe_code)]
 
-use num_bigint as _;
-use num_integer as _;
-use num_traits as _;
-use serde as _;
-use thiserror as _;
 use tracing as _;
 
-/// `[HBD §2, p. 3]` Domain element type (`0..n`).
-pub type Point = u32;
+pub mod bsgs;
+pub mod group;
+pub mod orbits;
+pub mod perm;
+pub mod point;
+
+pub use bsgs::{schreier_sims, schreier_sims_with_base, Bsgs, BsgsLevel};
+pub use group::PermGroup;
+pub use orbits::{orbit_of, orbits, SchreierTree};
+pub use perm::Perm;
+pub use point::{PermError, Point};
 
 /// Returns the crate version string (`[HBD]` workspace scaffolding sanity check).
 #[must_use]
 pub const fn crate_version() -> &'static str {
     env!("CARGO_PKG_VERSION")
-}
-
-#[cfg(test)]
-mod tests {
-    use proptest as _;
-
-    use super::*;
-
-    #[test]
-    fn version_matches_workspace() {
-        assert_eq!(crate_version(), "0.0.1");
-    }
 }
