@@ -59,6 +59,18 @@ impl BsgsLevel {
     pub fn transversal_map(&self) -> &BTreeMap<Point, (Perm, Perm)> {
         &self.transversal
     }
+
+    /// Internal constructor used by `subgroups` and `hom` when building verified BSGS levels.
+    pub(crate) fn from_transversal(
+        base_point: Point,
+        transversal: BTreeMap<Point, (Perm, Perm)>,
+    ) -> Self {
+        debug_assert!(transversal.contains_key(&base_point));
+        Self {
+            base_point,
+            transversal,
+        }
+    }
 }
 
 /// `[HBD §2.1.1, Algorithm 1]` Base and Strong Generating Set (BSGS) of a permutation group $G \le \Sym(\Omega)$.
@@ -74,16 +86,16 @@ pub struct Bsgs {
 }
 
 /// Internal fast level representation used during `schreier_sims` construction (`O(1)` lookup).
-struct WorkingLevel {
-    base_point: Point,
+pub(crate) struct WorkingLevel {
+    pub(crate) base_point: Point,
     /// `lookup[y]` is `Some(idx)` into `reps` if `y` is in the basic orbit.
-    lookup: Vec<Option<usize>>,
+    pub(crate) lookup: Vec<Option<usize>>,
     /// Stored `(image, h, h_inv)` entries in insertion order; index 0 is always `(base_point, e, e)`.
-    reps: Vec<(Point, Perm, Perm)>,
+    pub(crate) reps: Vec<(Point, Perm, Perm)>,
 }
 
 impl WorkingLevel {
-    fn new(degree: usize, base_point: Point) -> Self {
+    pub(crate) fn new(degree: usize, base_point: Point) -> Self {
         let id = Perm::identity(degree);
         let mut lookup = vec![None; degree];
         lookup[base_point as usize] = Some(0);
@@ -95,7 +107,7 @@ impl WorkingLevel {
         }
     }
 
-    fn insert(&mut self, image: Point, h: Perm) {
+    pub(crate) fn insert(&mut self, image: Point, h: Perm) {
         debug_assert!(self.lookup[image as usize].is_none());
         debug_assert_eq!(h.apply(self.base_point), image);
         let idx = self.reps.len();
@@ -104,7 +116,7 @@ impl WorkingLevel {
         self.reps.push((image, h, h_inv));
     }
 
-    fn into_bsgs_level(self) -> BsgsLevel {
+    pub(crate) fn into_bsgs_level(self) -> BsgsLevel {
         let mut transversal = BTreeMap::new();
         for (img, h, h_inv) in self.reps {
             transversal.insert(img, (h, h_inv));
@@ -123,7 +135,7 @@ impl WorkingLevel {
 /// Returns `Some((level_idx, residual))` where either:
 /// - `level_idx < levels.len()` and `beta_{level_idx}^{residual}` is missing from `C_{level_idx}`, or
 /// - `level_idx == levels.len()` and `residual != e` fixes all current base points (requiring base extension).
-fn sift_working(
+pub(crate) fn sift_working(
     g: &Perm,
     levels: &[WorkingLevel],
     buf_cur: &mut [Point],
@@ -266,6 +278,11 @@ impl Bsgs {
             degree,
             levels: Vec::new(),
         }
+    }
+
+    /// Internal constructor used by `subgroups` and `hom` when levels are verified.
+    pub(crate) fn from_levels(degree: usize, levels: Vec<BsgsLevel>) -> Self {
+        Self { degree, levels }
     }
 
     /// Domain degree $n = |\Omega|$.

@@ -49,4 +49,30 @@ pub enum PermError {
         /// Requested degree.
         degree: usize,
     },
+
+    /// Generator pairs do not induce a well-defined group homomorphism.
+    #[error("generator pairs do not define a well-defined homomorphism")]
+    InvalidHomomorphism,
+
+    /// Operation requires a transitive action on the domain or window.
+    #[error("group action is not transitive on the specified domain")]
+    NotTransitive,
+
+    /// Operation requires a giant group ($G \ge \Alt(\Gamma)$).
+    #[error("group is not a giant (does not contain Alt(Gamma))")]
+    NotGiant,
+
+    /// Subset is invalid (contains duplicates or is not invariant under the group action).
+    #[error("invalid subset: {reason}")]
+    InvalidSubset {
+        /// Explanation of why the subset is invalid.
+        reason: &'static str,
+    },
+
+    /// Block system or tower violates partition, invariance, or refinement invariants.
+    #[error("invalid block system: {reason}")]
+    InvalidBlockSystem {
+        /// Explanation of the violated invariant.
+        reason: &'static str,
+    },
 }
