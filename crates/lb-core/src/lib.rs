@@ -8,18 +8,25 @@
 #![forbid(unsafe_code)]
 #![deny(clippy::disallowed_types)]
 
-use num_bigint as _;
 use rayon as _;
-use serde as _;
 use serde_json as _;
-use thiserror as _;
 use tracing as _;
 
+pub mod ctx;
+pub mod error;
+pub mod luks;
+pub mod params;
+pub mod stats;
+pub mod str_type;
+
+pub use ctx::Ctx;
+pub use error::CoreError;
 pub use lb_comb::Color;
 pub use lb_perm::Point;
-
-/// `[HBD §1, p. 2]` Alphabet symbol identifier for strings $\mathbf{x} : \Omega \to \Sigma$.
-pub type Symbol = u32;
+pub use luks::{luks_string_automorphisms, luks_string_isomorphism, luks_windowed_iso};
+pub use params::Params;
+pub use stats::Stats;
+pub use str_type::{Str, Symbol};
 
 /// Returns the crate version string.
 #[must_use]
