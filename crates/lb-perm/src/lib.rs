@@ -9,17 +9,35 @@
 
 use tracing as _;
 
+pub mod blocks;
 pub mod bsgs;
+pub mod canonical;
+pub mod coset;
+pub mod giant;
 pub mod group;
+pub mod hom;
 pub mod orbits;
 pub mod perm;
 pub mod point;
+pub mod subgroups;
 
+pub use blocks::{
+    all_minimal_coarsenings, all_minimal_coarsenings_on_window, minimal_block_system,
+    minimal_block_system_on_window, BlockSystem, BlockTower,
+};
 pub use bsgs::{schreier_sims, schreier_sims_with_base, Bsgs, BsgsLevel};
+pub use canonical::{canonical_generators, lex_min_in_left_coset, lex_min_in_right_coset};
+pub use coset::{LeftCoset, RightCoset};
+pub use giant::{
+    alt_generators_on_subset, contains_alt_on_subset, is_giant, is_symmetric,
+    sym_generators_on_subset,
+};
 pub use group::PermGroup;
+pub use hom::HomBsgs;
 pub use orbits::{orbit_of, orbits, SchreierTree};
 pub use perm::Perm;
 pub use point::{PermError, Point};
+pub use subgroups::{left_transversal, normal_closure, right_transversal, subgroup_by_predicate};
 
 /// Returns the crate version string (`[HBD]` workspace scaffolding sanity check).
 #[must_use]

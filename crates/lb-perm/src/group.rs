@@ -302,6 +302,21 @@ impl PermGroup {
         d
     }
 
+    /// `[HBD §2.1]` Returns the conjugate subgroup $G^s = s^{-1} G s$.
+    pub fn conjugate_by(&self, s: &Perm) -> Result<Self, PermError> {
+        if s.degree() != self.degree {
+            return Err(PermError::DegreeMismatch {
+                expected: self.degree,
+                actual: s.degree(),
+            });
+        }
+        if self.gens.is_empty() {
+            return Ok(Self::trivial(self.degree));
+        }
+        let conj_gens = self.gens.iter().map(|g| g.conjugate_by(s)).collect();
+        Self::new(self.degree, conj_gens)
+    }
+
     /// Enumerates all elements of $G$ in deterministic order (intended for small groups/tests).
     #[must_use]
     pub fn elements(&self) -> Vec<Perm> {
