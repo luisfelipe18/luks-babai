@@ -1244,7 +1244,7 @@ lb-perm
 - [x] `WO-01` — Permutation Kernel & Deterministic Schreier–Sims
 - [x] `WO-02` — Homomorphism Chains, Cosets, Block Towers, and Canonical Generators (`v0.1.0`)
 - [x] `WO-03` — Graph Layer (`lb-graph`) & Complete Luks String Isomorphism (`v0.2.0`)
-- [ ] `WO-04` — Configurations, Functors $F_1, F_2, F_3$ ($k$-WL), and Coherent Configurations
+- [x] `WO-04` — Configurations, Functors $F_1, F_2, F_3$ ($k$-WL), and Coherent Configurations
 - [ ] `WO-05` — Johnson Scheme Identification, Design Lemma, and 3-Part Split-or-Johnson (`v0.3.0`)
 - [ ] `WO-06` — Cameron–Maróti Detection, Cartesian Factoring, and Giant Homomorphisms (`v0.4.0`)
 - [ ] `WO-07` — Primitive Giant Action (`§4.2`), Structure Reductions (`§5.3`), and Main Dispatcher
