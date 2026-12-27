@@ -219,4 +219,47 @@ impl ColoredPartition {
         self.max_color_class_size().saturating_mul(alpha_den)
             <= self.domain_size.saturating_mul(alpha_num)
     }
+
+    /// `[HBD §5.2–§5.3]` Tests whether this is a valid **Split** output of Split-or-Johnson at
+    /// threshold $\alpha = \text{alpha\_num}/\text{alpha\_den}$: for every color class `cls`,
+    /// EITHER `cls.total_vertices() <= alpha * m` (small color class)
+    /// OR `2 <= cls.part_size() <= alpha * m` (large color class partitioned into non-trivial
+    /// equal-sized blocks of size $\le \alpha m$).
+    #[must_use]
+    pub fn is_valid_split(&self, alpha_num: usize, alpha_den: usize) -> bool {
+        if alpha_den == 0 || self.vertex_classes.is_empty() {
+            return false;
+        }
+        let rhs = (self.domain_size as u128) * (alpha_num as u128);
+        let den = alpha_den as u128;
+        self.vertex_classes.iter().all(|cls| {
+            let small_class = (cls.total_vertices() as u128) * den <= rhs;
+            let partitioned_class = cls.part_size() >= 2 && (cls.part_size() as u128) * den <= rhs;
+            small_class || partitioned_class
+        })
+    }
+
+    /// `[HBD §5.2]` Relabels all vertices by permutation `perm` ($v \mapsto v^{\text{perm}}$),
+    /// preserving color class IDs and re-normalizing block order.
+    pub fn relabel(&self, perm: &lb_perm::Perm) -> Result<Self, CombError> {
+        if perm.degree() != self.domain_size {
+            return Err(CombError::DomainMismatch {
+                expected: self.domain_size,
+                actual: perm.degree(),
+            });
+        }
+        let classes = self
+            .vertex_classes
+            .iter()
+            .map(|cls| ColorClassPartition {
+                color: cls.color,
+                parts: cls
+                    .parts
+                    .iter()
+                    .map(|p| p.iter().map(|&v| perm.apply(v)).collect())
+                    .collect(),
+            })
+            .collect();
+        Self::from_classes(self.domain_size, classes)
+    }
 }
