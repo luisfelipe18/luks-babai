@@ -13,17 +13,28 @@ use rayon as _;
 use serde as _;
 use tracing as _;
 
+pub mod bipartite;
 pub mod coherent;
+pub mod design;
 pub mod error;
 pub mod indexer;
+pub mod johnson;
 pub mod kconfig;
 pub mod partition;
 pub mod rel;
+pub mod soj;
+pub mod twins;
 pub mod wl;
 
+pub use bipartite::BipartiteGraph;
 pub use coherent::{ClassicalCoherentConfig, ClassicalConfig, DisconnectedRelation};
+pub use design::{design_lemma, design_lemma_at, DesignOutcome, Rational};
 pub use error::CombError;
 pub use indexer::{canonical_index, CanonicalIndex};
+pub use johnson::{
+    binom_u128, build_johnson_scheme, identify_johnson_scheme,
+    johnson_embedding_from_complete_hypergraph, JohnsonEmbedding,
+};
 pub use kconfig::{
     equality_pattern, f2_to_configuration, is_valid_configuration, F2Descriptor, KConfig,
 };
@@ -32,6 +43,13 @@ pub use partition::{ColorClassPartition, ColoredPartition};
 pub use rel::{
     checked_tuple_count, f1_to_partition_structure, index_to_tuple, tuple_strides, tuple_to_index,
     BitSet, KPartition, RelStructure, MAX_TUPLE_TABLE_LEN,
+};
+pub use soj::{
+    bipartite_soj, coherent_soj, split_or_johnson_all_candidates, split_or_johnson_replay,
+    split_or_johnson_search, CoherentSojOutcome, SojOutcome, SojPinKind, SojPinRecord, SojResult,
+};
+pub use twins::{
+    bipartite_v1_twins, bipartite_v2_twins, twin_classes_classical, twin_classes_kconfig,
 };
 pub use wl::{weisfeiler_leman_k, wl_2, Wl2Signature, WlSignature};
 
