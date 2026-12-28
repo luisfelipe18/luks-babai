@@ -1246,7 +1246,7 @@ lb-perm
 - [x] `WO-03` — Graph Layer (`lb-graph`) & Complete Luks String Isomorphism (`v0.2.0`)
 - [x] `WO-04` — Configurations, Functors $F_1, F_2, F_3$ ($k$-WL), and Coherent Configurations
 - [x] `WO-05` — Johnson Scheme Identification, Design Lemma, and 3-Part Split-or-Johnson (`v0.3.0`)
-- [ ] `WO-06` — Cameron–Maróti Detection, Cartesian Factoring, and Giant Homomorphisms (`v0.4.0`)
+- [x] `WO-06` — Cameron–Maróti Detection, Cartesian Factoring, and Giant Homomorphisms (`v0.4.0`)
 - [ ] `WO-07` — Primitive Giant Action (`§4.2`), Structure Reductions (`§5.3`), and Main Dispatcher
 - [ ] `WO-08` — Imprimitive Giant Case: Local Certificates, Comparison, and Aggregation (`§6`) (`v0.5.0`)
 - [ ] `WO-09` — Canonical Placement Cosets & Luks Canonization
