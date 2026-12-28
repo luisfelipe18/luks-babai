@@ -109,6 +109,7 @@ fn luks_cancellation_and_step_limit() {
         brute_force_order: 1,
         max_steps: Some(3),
         record_branches: true,
+        ..Params::default()
     });
     assert_eq!(
         luks_string_isomorphism(&g, &x, &x, &mut ctx_limit).unwrap_err(),
@@ -178,6 +179,7 @@ proptest! {
             brute_force_order: 1,
             max_steps: None,
             record_branches: true,
+            ..Params::default()
         });
         let res = luks_string_isomorphism(&g, &x, &y, &mut ctx).unwrap();
 
