@@ -13,7 +13,7 @@ use crate::str_type::{Str, Symbol};
 
 /// Walks every element of `bsgs` in deterministic order without materializing a `Vec<Perm>`,
 /// invoking `visit` on each permutation.
-fn for_each_bsgs_element<F>(bsgs: &Bsgs, mut visit: F)
+pub(crate) fn for_each_bsgs_element<F>(bsgs: &Bsgs, mut visit: F)
 where
     F: FnMut(&Perm),
 {
@@ -42,7 +42,10 @@ where
 
 /// Computes the $G$-orbits contained in `window`, validating that `window` is $G$-invariant.
 /// Orbits are sorted internally ascending and ordered deterministically by `(len, min_point)`.
-fn orbits_on_window(g: &PermGroup, window: &[Point]) -> Result<Vec<Vec<Point>>, CoreError> {
+pub(crate) fn orbits_on_window(
+    g: &PermGroup,
+    window: &[Point],
+) -> Result<Vec<Vec<Point>>, CoreError> {
     let deg = g.degree();
     let mut in_window = vec![false; deg];
     for &w in window {
@@ -95,7 +98,7 @@ fn orbits_on_window(g: &PermGroup, window: &[Point]) -> Result<Vec<Vec<Point>>, 
 
 /// Solves $\Iso_G^W(\mathbf{x}, \mathbf{y})$ directly by deterministic BSGS enumeration,
 /// maintaining a compact generating set for $\Aut_G^W(\mathbf{x})$.
-fn solve_by_enumeration(
+pub(crate) fn solve_by_enumeration(
     g: &PermGroup,
     window: &[Point],
     x: &Str,

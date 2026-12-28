@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! `[HBD §1–§6]` Error types for the String Isomorphism core (`lb-core`).
 
+use lb_comb::CombError;
 use lb_perm::PermError;
 use thiserror::Error;
 
@@ -10,6 +11,10 @@ pub enum CoreError {
     /// Underlying permutation group error.
     #[error(transparent)]
     Perm(#[from] PermError),
+
+    /// Underlying combinatorial structure error (`lb-comb`).
+    #[error(transparent)]
+    Comb(#[from] CombError),
 
     /// Domain lengths of strings, coset, window, or block tower do not match.
     #[error("domain length mismatch: expected {expected}, got {actual}")]

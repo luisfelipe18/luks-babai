@@ -220,8 +220,8 @@ impl BlockSystem {
         })
     }
 
-    /// Coarsens `self` according to a block system `quotient` on `0..self.num_blocks()`.
-    fn lift_coarsening(&self, quotient: &Self) -> Result<Self, PermError> {
+    /// `[HBD §3.1, §A.1]` Coarsens `self` according to a block system `quotient` on `0..self.num_blocks()`.
+    pub fn lift_coarsening(&self, quotient: &Self) -> Result<Self, PermError> {
         debug_assert_eq!(quotient.domain_degree(), self.num_blocks());
         let mut merged_blocks = Vec::with_capacity(quotient.num_blocks());
         for q_blk in quotient.blocks() {

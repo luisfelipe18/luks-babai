@@ -12,19 +12,32 @@ use rayon as _;
 use serde_json as _;
 use tracing as _;
 
+pub mod align;
 pub mod ctx;
+pub mod dispatch;
 pub mod error;
+pub mod giant_primitive;
 pub mod luks;
 pub mod params;
+pub mod reduction;
 pub mod stats;
 pub mod str_type;
 
+pub use align::{
+    align_colored_partitions_in_alt, align_colorings_in_alt, align_johnson_schemes_in_alt,
+    align_subsets_in_alt, align_tuples_in_alt, even_subgroup_generators,
+};
 pub use ctx::Ctx;
+pub use dispatch::{babai_windowed_iso, string_automorphisms, string_isomorphism};
 pub use error::CoreError;
+pub use giant_primitive::solve_primitive_giant;
 pub use lb_comb::Color;
 pub use lb_perm::Point;
 pub use luks::{luks_string_automorphisms, luks_string_isomorphism, luks_windowed_iso};
 pub use params::Params;
+pub use reduction::{
+    reduce_from_classical_non_clique, reduce_from_coherent_kconfig, reduce_from_soj_candidates,
+};
 pub use stats::Stats;
 pub use str_type::{Str, Symbol};
 
