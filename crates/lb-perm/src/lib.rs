@@ -12,10 +12,12 @@ use tracing as _;
 pub mod blocks;
 pub mod bsgs;
 pub mod canonical;
+pub mod cartesian;
 pub mod coset;
 pub mod giant;
 pub mod group;
 pub mod hom;
+pub mod johnson_group;
 pub mod orbits;
 pub mod perm;
 pub mod point;
@@ -27,6 +29,7 @@ pub use blocks::{
 };
 pub use bsgs::{schreier_sims, schreier_sims_with_base, Bsgs, BsgsLevel};
 pub use canonical::{canonical_generators, lex_min_in_left_coset, lex_min_in_right_coset};
+pub use cartesian::{cartesian_power_decomposition, CartesianDecomposition};
 pub use coset::{LeftCoset, RightCoset};
 pub use giant::{
     alt_generators_on_subset, contains_alt_on_subset, is_giant, is_symmetric,
@@ -34,6 +37,10 @@ pub use giant::{
 };
 pub use group::PermGroup;
 pub use hom::HomBsgs;
+pub use johnson_group::{
+    alt_k_subsets, identify_giant_k1, induce_k_subset_perm, k_subset_list, sym_k_subsets,
+    verify_and_build_johnson_hom, wreath_product_action, JohnsonAction,
+};
 pub use orbits::{orbit_of, orbits, SchreierTree};
 pub use perm::Perm;
 pub use point::{PermError, Point};

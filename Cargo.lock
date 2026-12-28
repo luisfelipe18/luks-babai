@@ -428,6 +428,7 @@ name = "lb-comb"
 version = "0.0.1"
 dependencies = [
  "lb-perm",
+ "num-bigint",
  "proptest",
  "rayon",
  "serde",

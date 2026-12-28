@@ -13,6 +13,7 @@ categories.workspace = true
 
 [dependencies]
 lb-perm.workspace = true
+num-bigint.workspace = true
 rayon.workspace = true
 serde.workspace = true
 thiserror.workspace = true

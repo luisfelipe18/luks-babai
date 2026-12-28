@@ -14,6 +14,7 @@ use serde as _;
 use tracing as _;
 
 pub mod bipartite;
+pub mod cameron;
 pub mod coherent;
 pub mod design;
 pub mod error;
@@ -27,6 +28,10 @@ pub mod twins;
 pub mod wl;
 
 pub use bipartite::BipartiteGraph;
+pub use cameron::{
+    classify_primitive_group, classify_primitive_group_cfsg_free, exceeds_maroti_bound,
+    identify_alt_k_subsets, PrimitiveClass,
+};
 pub use coherent::{ClassicalCoherentConfig, ClassicalConfig, DisconnectedRelation};
 pub use design::{design_lemma, design_lemma_at, DesignOutcome, Rational};
 pub use error::CombError;
